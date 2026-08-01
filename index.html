@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NMS PLAYER — IPTV Player for Android TV</title>
-<meta name="description" content="NMS PLAYER — professional IPTV player for Android TV & Fire TV. Lifetime activation, Xtream Codes, 3 languages, 4K." />
+<meta name="description" content="NMS PLAYER — professional IPTV player for Android TV & Fire TV. Lifetime activation, Xtream Codes, 4 languages, 4K." />
 <style>
   :root{
     --blue:#2E7DF6; --blue-dk:#1B5FD0; --blue-lt:#5AA0FF; --glow:rgba(46,125,246,.5);
     --purple:#7C4DFF; --bg:#060A14; --panel:#0F1828; --panel2:#152238;
-    --line:#22304C; --txt:#EAF1FC; --muted:#8FA1C0; --wa:#25D366; --gold:#F5B942;
+    --line:#22304C; --txt:#EAF1FC; --muted:#8FA1C0; --wa:#25D366; --tg:#229ED9; --gold:#F5B942;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -21,6 +21,7 @@
     font-size:17px;font-weight:800;cursor:pointer;border:none;transition:transform .15s,box-shadow .15s}
   .btn:hover{transform:translateY(-2px)}
   .btn-wa{background:var(--wa);color:#04310f;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+  .btn-tg{background:var(--tg);color:#fff;box-shadow:0 10px 30px rgba(34,158,217,.35)}
   .btn-ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
   .btn-ghost:hover{border-color:var(--blue)}
 
@@ -127,16 +128,17 @@
   .cmp .yes{color:#39d98a;font-weight:900}
   .cmp .no{color:#e2637a;font-weight:900}
 
-  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:860px){.tgrid{grid-template-columns:1fr}}
-  .tcard{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:24px}
-  .tcard .st{color:var(--gold);letter-spacing:2px;margin-bottom:12px}
-  .tcard p{font-size:15px;margin-bottom:18px}
-  .tcard .who{display:flex;align-items:center;gap:12px}
-  .tcard .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));
-    display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
-  .tcard .who b{display:block;font-size:14px}
-  .tcard .who span{color:var(--muted);font-size:12px}
+  .tgband{background:linear-gradient(135deg,rgba(34,158,217,.16),rgba(46,125,246,.10));
+    border:1px solid rgba(34,158,217,.35);border-radius:24px;padding:40px 30px;
+    display:flex;align-items:center;gap:30px}
+  @media(max-width:760px){.tgband{flex-direction:column;text-align:center}}
+  .tgband .ico{width:78px;height:78px;border-radius:22px;background:var(--tg);flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:40px;
+    box-shadow:0 14px 34px rgba(34,158,217,.4)}
+  .tgband .tx{flex:1}
+  .tgband h3{font-size:clamp(19px,3vw,25px);font-weight:900;margin-bottom:8px}
+  .tgband p{color:var(--muted);font-size:15px}
+  .tgband .handle{color:var(--tg);font-weight:800;direction:ltr;display:inline-block}
 
   .price-wrap{display:flex;justify-content:center}
   .price{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1.5px solid var(--blue);
@@ -171,10 +173,11 @@
   footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:13px}
   footer .logo{font-size:18px;margin-bottom:10px}
 
-  .wa-float{position:fixed;bottom:22px;inset-inline-start:22px;z-index:60;background:var(--wa);color:#04310f;
-    width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:30px;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:transform .15s}
-  .wa-float:hover{transform:scale(1.08)}
+  .float{position:fixed;inset-inline-start:22px;z-index:60;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:29px;cursor:pointer;transition:transform .15s}
+  .float:hover{transform:scale(1.08)}
+  .wa-float{bottom:22px;background:var(--wa);color:#04310f;box-shadow:0 10px 30px rgba(37,211,102,.5)}
+  .tg-float{bottom:92px;background:var(--tg);color:#fff;box-shadow:0 10px 30px rgba(34,158,217,.5)}
 </style>
 </head>
 <body>
@@ -189,7 +192,7 @@
     <div class="logo">NMS <span class="p">PLAYER</span></div>
     <a class="lnk" href="#features" data-i18n="nav_features"></a>
     <a class="lnk" href="#compare" data-i18n="nav_compare"></a>
-    <a class="lnk" href="#reviews" data-i18n="nav_reviews"></a>
+    <a class="lnk" href="#telegram" data-i18n="nav_tg"></a>
     <a class="lnk" href="#price" data-i18n="nav_price"></a>
     <a class="lnk" href="#faq" data-i18n="nav_faq"></a>
     <div class="sp"></div>
@@ -212,13 +215,13 @@
         <button class="btn btn-wa" onclick="order()"><span style="font-size:22px">✆</span> <span data-i18n="hero_cta"></span></button>
         <a class="btn btn-ghost" href="#features" data-i18n="hero_cta2"></a>
       </div>
-      <div class="trust"><span class="stars">★★★★★</span> <span data-i18n="hero_trust"></span></div>
+      <div class="trust"><span style="color:var(--blue-lt);font-weight:800">✓</span> <span data-i18n="hero_trust"></span></div>
     </div>
 
     <div class="tv">
       <div class="tv-frame">
         <div class="tv-screen">
-          <div class="scr-top"><div class="scr-logo">LIBANON <b>4K</b></div><div class="sp"></div><div class="scr-time">22:57</div></div>
+          <div class="scr-top"><div class="scr-logo">NMS <b>PLAYER</b></div><div class="sp"></div><div class="scr-time">22:57</div></div>
           <div class="scr-btns"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="scr-cards">
             <div class="scr-card act"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4z M2 20h20v2H2z"/></svg></div>
@@ -239,7 +242,7 @@
   <div class="wrap">
     <div class="stats reveal">
       <div class="stat"><div class="n">4K</div><div class="l" data-i18n="stat1"></div></div>
-      <div class="stat"><div class="n">3</div><div class="l" data-i18n="stat2"></div></div>
+      <div class="stat"><div class="n">4</div><div class="l" data-i18n="stat2"></div></div>
       <div class="stat"><div class="n">∞</div><div class="l" data-i18n="stat3"></div></div>
       <div class="stat"><div class="n">24/7</div><div class="l" data-i18n="stat4"></div></div>
     </div>
@@ -295,13 +298,16 @@
   </div>
 </section>
 
-<section id="reviews" style="background:var(--panel);border-block:1px solid var(--line)">
+<section id="telegram" style="background:var(--panel);border-block:1px solid var(--line)">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 data-i18n="rev_title"></h2><p data-i18n="rev_sub"></p></div>
-    <div class="tgrid">
-      <div class="tcard reveal"><div class="st">★★★★★</div><p data-i18n="rev1"></p><div class="who"><div class="av">M</div><div><b>Mahmoud</b><span data-i18n="rev1c"></span></div></div></div>
-      <div class="tcard reveal"><div class="st">★★★★★</div><p data-i18n="rev2"></p><div class="who"><div class="av">S</div><div><b>Sara</b><span data-i18n="rev2c"></span></div></div></div>
-      <div class="tcard reveal"><div class="st">★★★★★</div><p data-i18n="rev3"></p><div class="who"><div class="av">O</div><div><b>Omar</b><span data-i18n="rev3c"></span></div></div></div>
+    <div class="tgband reveal">
+      <div class="ico">✈</div>
+      <div class="tx">
+        <h3 data-i18n="tg_title"></h3>
+        <p data-i18n="tg_text"></p>
+        <p style="margin-top:8px"><span class="handle">t.me/NMSPLAYER</span></p>
+      </div>
+      <a class="btn btn-tg" href="https://t.me/NMSPLAYER" target="_blank" rel="noopener" data-i18n="tg_btn"></a>
     </div>
   </div>
 </section>
@@ -324,6 +330,8 @@
           <li><span class="ck">✓</span> <span data-i18n="pl6"></span></li>
         </ul>
         <button class="btn btn-wa" onclick="order()"><span style="font-size:20px">✆</span> <span data-i18n="price_btn"></span></button>
+        <a class="btn btn-tg" href="https://t.me/NMSPLAYER" target="_blank" rel="noopener"
+           style="width:100%;justify-content:center;margin-top:12px" data-i18n="price_tg"></a>
         <div id="apkBox" style="margin-top:14px;display:none">
           <a id="apkLink" class="btn btn-ghost" style="width:100%;justify-content:center" href="#">⬇ <span data-i18n="price_apk"></span></a>
         </div>
@@ -350,7 +358,10 @@
     <div class="cta-band reveal">
       <h2 data-i18n="cta_title"></h2>
       <p data-i18n="cta_text"></p>
-      <button class="btn btn-wa" onclick="order()"><span style="font-size:20px">✆</span> <span data-i18n="cta_btn"></span></button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-wa" onclick="order()"><span style="font-size:20px">✆</span> <span data-i18n="cta_btn"></span></button>
+        <a class="btn btn-tg" href="https://t.me/NMSPLAYER" target="_blank" rel="noopener" data-i18n="tg_btn"></a>
+      </div>
     </div>
   </div>
 </section>
@@ -360,16 +371,21 @@
     <div class="logo">NMS <span class="p" style="color:var(--blue)">PLAYER</span></div>
     <p data-i18n="foot1"></p>
     <p style="margin-top:6px;font-size:12px" data-i18n="foot2"></p>
+    <p style="margin-top:12px">
+      <a href="https://t.me/NMSPLAYER" target="_blank" rel="noopener"
+         style="color:var(--tg);font-weight:800;direction:ltr;display:inline-block">✈ t.me/NMSPLAYER</a>
+    </p>
   </div>
 </footer>
 
-<a class="wa-float" onclick="order()" title="WhatsApp">✆</a>
+<a class="float tg-float" href="https://t.me/NMSPLAYER" target="_blank" rel="noopener" title="Telegram">✈</a>
+<a class="float wa-float" onclick="order()" title="WhatsApp">✆</a>
 
 <script>
 const I18N = {
   ar: {
     _dir:"rtl",
-    nav_features:"المميزات", nav_compare:"المقارنة", nav_reviews:"الآراء", nav_price:"السعر", nav_faq:"أسئلة", nav_order:"اطلب الآن",
+    nav_features:"المميزات", nav_compare:"المقارنة", nav_tg:"تيليجرام", nav_price:"السعر", nav_faq:"أسئلة", nav_order:"اطلب الآن",
     hero_badge:"★ مشغّل IPTV احترافي لأجهزة Android TV",
     hero_h1:"شاهد كل شيء بجودة عالية مع",
     hero_sub:"مشغّل IPTV سريع وأنيق لأجهزة Android TV و Fire TV و Google TV. أضف سيرفرك الخاص (Xtream Codes) واستمتع بأفضل تجربة مشاهدة — تفعيل مرّة واحدة مدى الحياة.",
@@ -378,7 +394,7 @@ const I18N = {
     stat1:"جودة فائقة الوضوح", stat2:"لغات كاملة", stat3:"تفعيل مدى الحياة", stat4:"دعم عبر واتساب",
     feat_title:"لماذا NMS PLAYER؟", feat_sub:"كل ما تحتاجه في مشغّل واحد",
     f1t:"دعم Xtream Codes", f1d:"أضف أي سيرفر IPTV بصيغة Xtream Codes بسهولة — القنوات والأفلام والمسلسلات تلقائياً.",
-    f2t:"3 لغات", f2d:"واجهة كاملة بالعربية والألمانية والإنجليزية، بتصميم يدعم RTL.",
+    f2t:"4 لغات", f2d:"واجهة كاملة بالعربية والألمانية والإنجليزية، بتصميم يدعم RTL.",
     f3t:"تحكّم كامل بالريموت", f3d:"تنقّل D-pad مصمّم خصيصاً لشاشات التلفزيون و Fire Stick — سلس وسريع.",
     f4t:"مشغّل 4K", f4d:"تشغيل عالي الجودة بتقنية Media3 مع دعم الترجمات والمسارات الصوتية.",
     f5t:"متابعة المشاهدة", f5d:"أكمل الأفلام والمسلسلات من حيث توقفت — مع مؤشّر نسبة المشاهدة على البوستر.",
@@ -390,7 +406,7 @@ const I18N = {
     cmp_h1:"الميزة", cmp_h3:"مشغّلات أخرى",
     cmp_r1:"تفعيل مدى الحياة", cmp_r1x:"اشتراك سنوي",
     cmp_r2:"واجهة عربية كاملة (RTL)", cmp_r2x:"محدودة",
-    cmp_r3:"3 لغات", cmp_r3x:"الإنجليزية غالباً",
+    cmp_r3:"4 لغات", cmp_r3x:"الإنجليزية غالباً",
     cmp_r4:"متابعة المشاهدة + نسبة", cmp_r4x:"أحياناً",
     cmp_r5:"تحديثات OTA تلقائية", cmp_r5x:"يدوية",
     cmp_r6:"دعم عبر واتساب", cmp_r7:"السعر", cmp_r7u:"4€ مرّة واحدة", cmp_r7x:"15€+ سنوياً",
@@ -399,15 +415,12 @@ const I18N = {
     s2t:"ثبّت وفعّل", s2d:"ثبّت التطبيق على جهازك، وأدخل كود التفعيل الخاص بك.",
     s3t:"أضف سيرفرك وشاهد", s3d:"أدخل بيانات سيرفر IPTV الخاص بك، واستمتع بالمشاهدة فوراً.",
     how_note:"💡 NMS PLAYER مشغّل فقط — تحتاج اشتراك/سيرفر IPTV خاص بك (Xtream Codes).",
-    rev_title:"آراء المستخدمين", rev_sub:"تجارب من عملائنا",
-    rev1:"«أفضل مشغّل جرّبته على الفاير ستيك. سريع والواجهة العربية مرتّبة. التفعيل كان فوري عبر واتساب.»", rev1c:"ألمانيا 🇩🇪",
-    rev2:"«ميزة متابعة المشاهدة رائعة — بكمّل الفيلم من نفس المكان. الجودة 4K ممتازة والسعر خيالي.»", rev2c:"السويد 🇸🇪",
-    rev3:"«ثبّته على تلفزيون شاومي وحطّيت سيرفري بثواني. شغّال بدون تقطيع. دعم ممتاز وسريع.»", rev3c:"هولندا 🇳🇱",
+    tg_title:"انضم إلى قناتنا على تيليجرام", tg_text:"آخر التحديثات، شرح التثبيت خطوة بخطوة، والدعم الفني — كل شيء في مكان واحد.", tg_btn:"افتح القناة",
     price_title:"سعر واحد. مدى الحياة.", price_sub:"ادفع مرّة واحدة، واستخدم للأبد — بدون اشتراكات شهرية",
     price_tag:"الأكثر طلباً", price_plan:"تفعيل مدى الحياة", price_life:"دفعة واحدة · بدون تجديد",
     pl1:"تفعيل جهاز واحد مدى الحياة", pl2:"جميع المميزات مفتوحة", pl3:"تحديثات مجانية مدى الحياة",
-    pl4:"دعم Xtream Codes وأي سيرفر", pl5:"جودة 4K + 3 لغات", pl6:"دعم فني عبر واتساب",
-    price_btn:"اطلب الآن عبر واتساب", price_apk:"تحميل التطبيق",
+    pl4:"دعم Xtream Codes وأي سيرفر", pl5:"جودة 4K + 4 لغات", pl6:"دعم فني عبر واتساب",
+    price_btn:"اطلب الآن عبر واتساب", price_apk:"تحميل التطبيق", price_tg:"أو اطلب عبر تيليجرام",
     faq_title:"أسئلة شائعة",
     q1:"هل NMS PLAYER يأتي مع قنوات أو اشتراك؟", a1:"لا، NMS PLAYER مشغّل فقط. أنت تضيف اشتراك/سيرفر IPTV الخاص بك (Xtream Codes) من أي مزوّد لديك.",
     q2:"على أي أجهزة يعمل؟", a2:"Android TV و Fire TV / Fire Stick و Google TV و Xiaomi Box وأجهزة الأندرويد.",
@@ -421,7 +434,7 @@ const I18N = {
   },
   de: {
     _dir:"ltr",
-    nav_features:"Funktionen", nav_compare:"Vergleich", nav_reviews:"Bewertungen", nav_price:"Preis", nav_faq:"FAQ", nav_order:"Jetzt bestellen",
+    nav_features:"Funktionen", nav_compare:"Vergleich", nav_tg:"Telegram", nav_price:"Preis", nav_faq:"FAQ", nav_order:"Jetzt bestellen",
     hero_badge:"★ Professioneller IPTV-Player für Android TV",
     hero_h1:"Sieh alles in Top-Qualität mit",
     hero_sub:"Schneller, eleganter IPTV-Player für Android TV, Fire TV und Google TV. Füge deinen eigenen Server (Xtream Codes) hinzu und genieße das beste Erlebnis — einmalige Aktivierung, lebenslang.",
@@ -430,7 +443,7 @@ const I18N = {
     stat1:"Ultra-HD-Qualität", stat2:"Sprachen", stat3:"Lebenslange Aktivierung", stat4:"WhatsApp-Support",
     feat_title:"Warum NMS PLAYER?", feat_sub:"Alles was du brauchst in einem Player",
     f1t:"Xtream-Codes-Support", f1d:"Füge jeden IPTV-Server im Xtream-Codes-Format einfach hinzu — Kanäle, Filme und Serien automatisch.",
-    f2t:"3 Sprachen", f2d:"Komplette Oberfläche auf Arabisch, Deutsch und Englisch, mit RTL-Unterstützung.",
+    f2t:"4 Sprachen", f2d:"Komplette Oberfläche auf Arabisch, Deutsch und Englisch, mit RTL-Unterstützung.",
     f3t:"Volle Fernbedienung", f3d:"D-Pad-Navigation speziell für TV-Bildschirme und Fire Stick — flüssig und schnell.",
     f4t:"4K-Player", f4d:"Wiedergabe in hoher Qualität mit Media3, inklusive Untertitel und Audiospuren.",
     f5t:"Weiterschauen", f5d:"Setze Filme und Serien genau dort fort, wo du aufgehört hast — mit Fortschrittsanzeige.",
@@ -442,7 +455,7 @@ const I18N = {
     cmp_h1:"Funktion", cmp_h3:"Andere Player",
     cmp_r1:"Lebenslange Aktivierung", cmp_r1x:"Jahresabo",
     cmp_r2:"Vollständige Oberfläche", cmp_r2x:"Eingeschränkt",
-    cmp_r3:"3 Sprachen", cmp_r3x:"Meist nur Englisch",
+    cmp_r3:"4 Sprachen", cmp_r3x:"Meist nur Englisch",
     cmp_r4:"Weiterschauen + Fortschritt", cmp_r4x:"Manchmal",
     cmp_r5:"Automatische OTA-Updates", cmp_r5x:"Manuell",
     cmp_r6:"WhatsApp-Support", cmp_r7:"Preis", cmp_r7u:"4€ einmalig", cmp_r7x:"15€+ pro Jahr",
@@ -451,15 +464,12 @@ const I18N = {
     s2t:"Installieren & aktivieren", s2d:"Installiere die App auf deinem Gerät und gib deinen Aktivierungscode ein.",
     s3t:"Server hinzufügen & schauen", s3d:"Gib deine IPTV-Serverdaten ein und starte sofort.",
     how_note:"💡 NMS PLAYER ist nur ein Player — du benötigst dein eigenes IPTV-Abo/Server (Xtream Codes).",
-    rev_title:"Nutzerbewertungen", rev_sub:"Erfahrungen unserer Kunden",
-    rev1:"„Bester Player, den ich auf dem Fire Stick getestet habe. Schnell und aufgeräumt. Aktivierung war sofort per WhatsApp.“", rev1c:"Deutschland 🇩🇪",
-    rev2:"„Weiterschauen ist super — ich setze den Film genau fort. 4K-Qualität top und der Preis unschlagbar.“", rev2c:"Schweden 🇸🇪",
-    rev3:"„Auf dem Xiaomi-TV installiert und meinen Server in Sekunden eingerichtet. Läuft ohne Ruckler. Toller Support.“", rev3c:"Niederlande 🇳🇱",
+    tg_title:"Folge uns auf Telegram", tg_text:"Neueste Updates, Schritt-für-Schritt-Installation und technischer Support — alles an einem Ort.", tg_btn:"Kanal öffnen",
     price_title:"Ein Preis. Lebenslang.", price_sub:"Einmal zahlen, für immer nutzen — keine monatlichen Abos",
     price_tag:"Beliebteste Wahl", price_plan:"Lebenslange Aktivierung", price_life:"Einmalzahlung · keine Verlängerung",
     pl1:"Lebenslange Aktivierung für ein Gerät", pl2:"Alle Funktionen freigeschaltet", pl3:"Kostenlose Updates auf Lebenszeit",
-    pl4:"Xtream Codes & jeder Server", pl5:"4K-Qualität + 3 Sprachen", pl6:"Technischer Support per WhatsApp",
-    price_btn:"Jetzt über WhatsApp bestellen", price_apk:"App herunterladen",
+    pl4:"Xtream Codes & jeder Server", pl5:"4K-Qualität + 4 Sprachen", pl6:"Technischer Support per WhatsApp",
+    price_btn:"Jetzt über WhatsApp bestellen", price_apk:"App herunterladen", price_tg:"Oder über Telegram bestellen",
     faq_title:"Häufige Fragen",
     q1:"Kommt NMS PLAYER mit Kanälen oder Abo?", a1:"Nein, NMS PLAYER ist nur ein Player. Du fügst dein eigenes IPTV-Abo/Server (Xtream Codes) von einem beliebigen Anbieter hinzu.",
     q2:"Auf welchen Geräten läuft es?", a2:"Android TV, Fire TV / Fire Stick, Google TV, Xiaomi Box und Android-Geräte.",
@@ -473,7 +483,7 @@ const I18N = {
   },
   en: {
     _dir:"ltr",
-    nav_features:"Features", nav_compare:"Compare", nav_reviews:"Reviews", nav_price:"Price", nav_faq:"FAQ", nav_order:"Order now",
+    nav_features:"Features", nav_compare:"Compare", nav_tg:"Telegram", nav_price:"Price", nav_faq:"FAQ", nav_order:"Order now",
     hero_badge:"★ Professional IPTV player for Android TV",
     hero_h1:"Watch everything in top quality with",
     hero_sub:"A fast, elegant IPTV player for Android TV, Fire TV and Google TV. Add your own server (Xtream Codes) and enjoy the best experience — one-time lifetime activation.",
@@ -482,7 +492,7 @@ const I18N = {
     stat1:"Ultra HD quality", stat2:"Languages", stat3:"Lifetime activation", stat4:"WhatsApp support",
     feat_title:"Why NMS PLAYER?", feat_sub:"Everything you need in one player",
     f1t:"Xtream Codes support", f1d:"Add any IPTV server in Xtream Codes format easily — channels, movies and series automatically.",
-    f2t:"3 languages", f2d:"Full interface in Arabic, German and English, with RTL support.",
+    f2t:"4 languages", f2d:"Full interface in Arabic, German and English, with RTL support.",
     f3t:"Full remote control", f3d:"D-pad navigation built for TV screens and Fire Stick — smooth and fast.",
     f4t:"4K player", f4d:"High-quality playback with Media3, including subtitles and audio tracks.",
     f5t:"Continue watching", f5d:"Resume movies and series exactly where you left off — with a progress indicator.",
@@ -494,7 +504,7 @@ const I18N = {
     cmp_h1:"Feature", cmp_h3:"Other players",
     cmp_r1:"Lifetime activation", cmp_r1x:"Yearly subscription",
     cmp_r2:"Full localized interface", cmp_r2x:"Limited",
-    cmp_r3:"3 languages", cmp_r3x:"Mostly English",
+    cmp_r3:"4 languages", cmp_r3x:"Mostly English",
     cmp_r4:"Continue watching + progress", cmp_r4x:"Sometimes",
     cmp_r5:"Automatic OTA updates", cmp_r5x:"Manual",
     cmp_r6:"WhatsApp support", cmp_r7:"Price", cmp_r7u:"4€ one-time", cmp_r7x:"15€+ per year",
@@ -503,15 +513,12 @@ const I18N = {
     s2t:"Install & activate", s2d:"Install the app on your device and enter your activation code.",
     s3t:"Add your server & watch", s3d:"Enter your IPTV server details and start watching instantly.",
     how_note:"💡 NMS PLAYER is a player only — you need your own IPTV subscription/server (Xtream Codes).",
-    rev_title:"User reviews", rev_sub:"Experiences from our customers",
-    rev1:"“Best player I've tried on the Fire Stick. Fast and the interface is clean. Activation was instant via WhatsApp.”", rev1c:"Germany 🇩🇪",
-    rev2:"“Continue watching is great — I resume the movie right where I left off. 4K quality is excellent and the price is unbeatable.”", rev2c:"Sweden 🇸🇪",
-    rev3:"“Installed it on my Xiaomi TV and set up my server in seconds. Runs without buffering. Great, fast support.”", rev3c:"Netherlands 🇳🇱",
+    tg_title:"Join our Telegram channel", tg_text:"Latest updates, step-by-step install guides and technical support — all in one place.", tg_btn:"Open the channel",
     price_title:"One price. Lifetime.", price_sub:"Pay once, use forever — no monthly subscriptions",
     price_tag:"Most popular", price_plan:"Lifetime activation", price_life:"One-time payment · no renewal",
     pl1:"Lifetime activation for one device", pl2:"All features unlocked", pl3:"Free lifetime updates",
-    pl4:"Xtream Codes & any server", pl5:"4K quality + 3 languages", pl6:"Technical support via WhatsApp",
-    price_btn:"Order now via WhatsApp", price_apk:"Download the app",
+    pl4:"Xtream Codes & any server", pl5:"4K quality + 4 languages", pl6:"Technical support via WhatsApp",
+    price_btn:"Order now via WhatsApp", price_apk:"Download the app", price_tg:"Or order via Telegram",
     faq_title:"Frequently asked questions",
     q1:"Does NMS PLAYER come with channels or a subscription?", a1:"No, NMS PLAYER is a player only. You add your own IPTV subscription/server (Xtream Codes) from any provider.",
     q2:"Which devices does it work on?", a2:"Android TV, Fire TV / Fire Stick, Google TV, Xiaomi Box and Android devices.",
